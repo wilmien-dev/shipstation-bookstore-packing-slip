@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaf & Spine Books - Packing Slip Demo</title>
+  <style>
+    :root {
+      --ink: #26332d;
+      --muted: #66756e;
+      --paper: #ffffff;
+      --soft: #edf1ed;
+      --rule: #aeb9b3;
+      --accent: #365f4a;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: Letter; margin: 0; }
+
+    body {
+      margin: 0;
+      background: #dfe5e1;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    .sheet {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 24px auto;
+      padding: 0.42in;
+      background: var(--paper);
+      box-shadow: 0 8px 32px rgba(24, 45, 35, 0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .micro { color: var(--muted); font-size: 8px; letter-spacing: 0.04em; }
+
+    .topline,
+    .brand-row,
+    .address-grid,
+    .shipping-row,
+    .footer-grid {
+      width: 100%;
+    }
+
+    .topline td { vertical-align: top; }
+    .topline .right { text-align: right; }
+    .topline strong { font-size: 11px; color: var(--ink); }
+
+    .brand-row { margin-top: 20px; }
+    .brand-row td { vertical-align: middle; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      line-height: 1;
+      font-weight: bold;
+    }
+
+    .brand-tagline { margin-top: 5px; color: var(--muted); font-size: 9px; }
+
+    .barcode-block { text-align: right; }
+    .barcode-label { font-size: 9px; letter-spacing: 0.18em; }
+    .barcode {
+      width: 170px;
+      height: 42px;
+      margin: 7px 0 3px auto;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #142019 0 2px,
+          transparent 2px 4px,
+          #142019 4px 5px,
+          transparent 5px 8px,
+          #142019 8px 12px,
+          transparent 12px 14px,
+          #142019 14px 15px,
+          transparent 15px 19px
+        );
+    }
+
+    .address-grid {
+      margin-top: 22px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      background: var(--soft);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .address-grid td {
+      width: 33.333%;
+      padding: 12px 14px;
+      vertical-align: top;
+      border-right: 1px solid #d2dad5;
+    }
+
+    .address-grid td:last-child { border-right: 0; }
+
+    .section-label {
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: 8px;
+      font-weight: bold;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .items {
+      width: 100%;
+      margin-top: 28px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .items thead { display: table-header-group; }
+    .items tr { page-break-inside: avoid; }
+
+    .items th {
+      padding: 7px 6px;
+      border-bottom: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 8px;
+      letter-spacing: 0.13em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .items td {
+      padding: 10px 6px;
+      border-bottom: 1px solid #dbe1dd;
+      vertical-align: top;
+    }
+
+    .items .qty { width: 7%; text-align: center; }
+    .items .sku { width: 13%; }
+    .items .isbn { width: 16%; }
+    .items .description { width: 36%; }
+    .items .format { width: 12%; }
+    .items .unit,
+    .items .total { width: 8%; text-align: right; }
+
+    .book-title { font-family: Georgia, serif; font-size: 11px; font-weight: bold; }
+    .book-meta { margin-top: 3px; color: var(--muted); font-size: 8px; }
+
+    .summary {
+      width: 260px;
+      margin: 14px 0 0 auto;
+      border-collapse: collapse;
+    }
+
+    .summary td { padding: 4px 5px; }
+    .summary td:last-child { text-align: right; }
+    .summary .grand td {
+      padding-top: 7px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .push { flex: 1; min-height: 55px; }
+
+    .shipping-row {
+      margin-bottom: 14px;
+      border-collapse: collapse;
+    }
+
+    .shipping-row td {
+      padding: 8px 10px;
+      background: var(--accent);
+      color: white;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .shipping-row td:last-child { text-align: right; }
+
+    .footer-grid {
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .footer-grid td { width: 50%; padding: 0 18px 0 0; vertical-align: top; }
+    .footer-grid td:last-child { padding-right: 0; padding-left: 18px; border-left: 1px solid var(--rule); }
+    .footer-grid h2 { margin: 0 0 5px; color: var(--accent); font-family: Georgia, serif; font-size: 13px; }
+    .footer-grid p { margin: 0 0 5px; color: #4f5d56; font-size: 8px; }
+
+    .legal {
+      margin-top: 14px;
+      padding-top: 7px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 7px;
+      text-align: center;
+    }
+
+    @media print {
+      body { background: white; }
+      .sheet { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <table class="topline">
+      <tr>
+        <td>
+          <strong>PACKING SLIP</strong><br>
+          <span class="micro">Thank you for supporting an independent bookstore.</span>
+        </td>
+        <td class="right">
+          <strong>Order # LS-10482</strong><br>
+          <span class="micro">Order date: 18 August 2026</span>
+        </td>
+      </tr>
+    </table>
+
+    <table class="brand-row">
+      <tr>
+        <td>
+          <div class="brand">
+            <span class="brand-mark">L&amp;S</span>
+            <span>
+              <span class="brand-name">leaf &amp; spine</span><br>
+              <span class="brand-tagline">pre-loved books, thoughtfully packed</span>
+            </span>
+          </div>
+        </td>
+        <td class="barcode-block">
+          <div class="barcode-label">ORDER LS-10482</div>
+          <div class="barcode" aria-label="Decorative order barcode"></div>
+          <div class="micro">Scan to view order</div>
+        </td>
+      </tr>
+    </table>
+
+    <table class="address-grid">
+      <tr>
+        <td>
+          <div class="section-label">From</div>
+          Leaf &amp; Spine Books<br>
+          18 Paperbark Lane<br>
+          Cape Town, 7550<br>
+          South Africa
+        </td>
+        <td>
+          <div class="section-label">Ship to</div>
+          Jordan Daniels<br>
+          42 Sample Crescent<br>
+          Cape Town, 8001<br>
+          South Africa
+        </td>
+        <td>
+          <div class="section-label">Order</div>
+          3 books / 3 items<br>
+          Standard delivery<br>
+          Tracking: DEMO-781204<br>
+          Packed by: LS Team
+        </td>
+      </tr>
+    </table>
+
+    <table class="items">
+      <thead>
+        <tr>
+          <th class="qty">Qty</th>
+          <th class="sku">SKU</th>
+          <th class="isbn">ISBN</th>
+          <th class="description">Description</th>
+          <th class="format">Format</th>
+          <th class="unit">Unit</th>
+          <th class="total">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="qty">1</td>
+          <td class="sku">BK-FAN-014</td>
+          <td class="isbn">9780000000148</td>
+          <td class="description">
+            <div class="book-title">The Moonlit Archive</div>
+            <div class="book-meta">A. Rowan - Very good condition</div>
+          </td>
+          <td class="format">Paperback</td>
+          <td class="unit">R85.00</td>
+          <td class="total">R85.00</td>
+        </tr>
+        <tr>
+          <td class="qty">1</td>
+          <td class="sku">BK-ROM-032</td>
+          <td class="isbn">9780000000322</td>
+          <td class="description">
+            <div class="book-title">Letters from Willow Bay</div>
+            <div class="book-meta">M. Ellis - Good condition</div>
+          </td>
+          <td class="format">Paperback</td>
+          <td class="unit">R70.00</td>
+          <td class="total">R70.00</td>
+        </tr>
+        <tr>
+          <td class="qty">1</td>
+          <td class="sku">BK-CLX-006</td>
+          <td class="isbn">9780000000063</td>
+          <td class="description">
+            <div class="book-title">A Garden of Small Things</div>
+            <div class="book-meta">E. Hart - Excellent condition</div>
+          </td>
+          <td class="format">Hardcover</td>
+          <td class="unit">R110.00</td>
+          <td class="total">R110.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="summary">
+      <tr><td>Items</td><td>R265.00</td></tr>
+      <tr><td>Shipping</td><td>R65.00</td></tr>
+      <tr><td>Tax</td><td>R0.00</td></tr>
+      <tr class="grand"><td>Order total</td><td>R330.00</td></tr>
+    </table>
+
+    <div class="push"></div>
+
+    <table class="shipping-row">
+      <tr>
+        <td>COURIER: DEMO PARCEL SERVICE</td>
+        <td>STANDARD DELIVERY &nbsp; | &nbsp; TRACKING: DEMO-781204</td>
+      </tr>
+    </table>
+
+    <table class="footer-grid">
+      <tr>
+        <td>
+          <h2>Simple returns</h2>
+          <p>Contact us within seven days of delivery if your order is incorrect or arrives damaged. Keep the book and packaging while we review your request.</p>
+          <p>This demonstration uses fictional policies. Replace them with the merchant's approved wording before production.</p>
+        </td>
+        <td>
+          <h2>Give this book another chapter</h2>
+          <p>Reuse or recycle the packaging, leave a review, and pass the story along when you are finished.</p>
+          <p><strong>leafandspine.example</strong> &nbsp; | &nbsp; hello@leafandspine.example</p>
+        </td>
+      </tr>
+    </table>
+
+    <div class="legal">Leaf &amp; Spine Books is a fictional brand created solely for a ShipStation HTML/CSS portfolio demonstration.</div>
+  </main>
+</body>
+</html>
