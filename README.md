@@ -1,5 +1,8 @@
 # Fictional ShipStation Bookstore Packing Slip
 
+🔗 **Live Demo:**  
+https://wilmien-dev.github.io/shipstation-bookstore-packing-slip/
+
 ## Purpose
 
 This is an original portfolio demonstration showing how a branded packing slip can be recreated with HTML and CSS for ShipStation. The reference job supplied a retail packing-slip PDF, but this project uses a fictional bookstore, fictional order data, original wording and a distinct visual identity.
