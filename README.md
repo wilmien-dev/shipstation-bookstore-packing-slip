@@ -11,7 +11,6 @@ This is an original portfolio demonstration showing how a branded packing slip c
 
 - `index.html` - browser preview containing safe fictional sample data.
 - `shipstation-template.md` - copy-ready code divided into ShipStation's four template sections.
-- `portfolio-copy.md` - suggested Upwork portfolio text and captions.
 
 ## Demonstrated skills
 
