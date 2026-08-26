@@ -3,6 +3,8 @@
 🔗 **Live Demo:**  
 https://wilmien-dev.github.io/shipstation-bookstore-packing-slip/
 
+<img width="1200" height="900" alt="shipstation-bookstore-portfolio-cover" src="https://github.com/user-attachments/assets/3af57636-3a05-4dae-b245-6a7803a8e9fe" />
+
 ## Purpose
 
 This is an original portfolio demonstration showing how a branded packing slip can be recreated with HTML and CSS for ShipStation. The reference job supplied a retail packing-slip PDF, but this project uses a fictional bookstore, fictional order data, original wording and a distinct visual identity.
